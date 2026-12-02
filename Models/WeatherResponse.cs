@@ -6,5 +6,5 @@ public record WeatherResponse(
     string Unit,
     string Conditions,
     string Source,
-    String Version
+    string Version
 );
