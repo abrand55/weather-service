@@ -1,10 +1,12 @@
+using WeatherService.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
 builder.Services.AddControllers();
 builder.Services.AddHealthChecks();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddSingleton<IWeatherProvider, FakeWeatherProvider>();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
