@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using WeatherService.Models;
 using WeatherService.Services;
 
 namespace WeatherService.Controllers;
@@ -15,4 +16,19 @@ public class WeatherController : ControllerBase
     {
         _provider = provider;
     }
+
+
+[HttpGet]
+public async Task<ActionResult<WeatherResponse>> Get([FromQuery] string city)
+    {
+        var current = await _provider.GetCurrentAsync(city);
+
+        if (current is null)
+        {
+            return NotFound();
+        }
+
+        return Ok(current);
+    }
+
 }
