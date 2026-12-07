@@ -7,6 +7,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddHealthChecks();
 builder.Services.AddSingleton<IWeatherProvider, FakeWeatherProvider>();
+builder.Services.Configure<WeatherOptions>(builder.Configuration.GetSection("Weather"));
+
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
