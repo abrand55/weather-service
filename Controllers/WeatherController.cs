@@ -1,3 +1,4 @@
+using System.Reflection;
 using Microsoft.AspNetCore.Mvc;
 using WeatherService.Models;
 using WeatherService.Services;
@@ -28,7 +29,18 @@ public async Task<ActionResult<WeatherResponse>> Get([FromQuery] string city)
             return NotFound();
         }
 
-        return Ok(current);
-    }
+        var version = typeof(WeatherController).Assembly
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?
+            .InformationalVersion ?? "unknown";
 
+        return new WeatherResponse(
+            Place: current.Place,
+            Temperature: current.Temperature,
+            Unit: current.Unit,
+            Conditions: current.Conditions,
+            Source: current.Source,
+            Version: version
+        );
+
+    }
 }
